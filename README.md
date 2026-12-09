@@ -75,3 +75,10 @@ python src/train_model.py --version v3 --algorithm gradient_boosting --n-estimat
 
 - v1: Random Forest (300 árboles, sin límite de profundidad). Test: MAE 1.5514, RMSE 2.2400, R² 0.5813.
 - v3: Gradient Boosting (300 árboles, profundidad 3, learning rate 0,05). Test: MAE 1.5257, RMSE 2.2053, R² 0.5941.
+- v2: Random Forest (500 árboles, profundidad 12, min_samples_leaf 3). Test: MAE 1.5231, RMSE 2.2086, R² 0.5929.
+
+## Resolución del conflicto
+
+Al integrar `exp/otro-algoritmo` después de `exp/hiperparametros`, git marcó conflicto en `results/experiments_log.csv` y en la sección "Resultados" del README, porque las dos ramas habían agregado una línea al final de los mismos archivos. El contenido de los archivos en conflicto, con los marcadores `<<<<<<<`, `=======` y `>>>>>>>`, quedó guardado en `docs/conflicto_merge.txt`.
+
+Criterio: los dos experimentos son válidos e independientes, así que no se descartó ninguno. Se conservaron las dos filas, ordenadas por versión (v1, v2, v3), y se eliminaron los marcadores.
