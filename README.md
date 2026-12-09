@@ -48,3 +48,29 @@ Lee `data/raw/abalone_raw.csv` (archivo de UCI sin encabezado) y genera `data/pr
 En este paso no se escala nada: el escalado se ajusta solo con los datos de entrenamiento, dentro del pipeline del modelo.
 
 Cada ejecución registra en `data/data_log.json` la fecha, el archivo de origen y su SHA-256, las columnas asignadas, las transformaciones, los parámetros y las filas resultantes. El CSV procesado se versiona en el mismo commit que el código que lo genera.
+
+## Entrenamiento y evaluación
+
+```bash
+python src/train_model.py --version v1
+```
+
+Divide los datos en entrenamiento y test (80/20, `random_state=42`) y entrena un `RandomForestRegressor` (`random_state=42`) dentro de un `Pipeline` que estandariza las variables numéricas con los datos de entrenamiento. `rings` no se usa como predictor porque `age` se calcula a partir de él.
+
+Genera:
+- `models/model_<version>.pkl`, guardado con `joblib.dump(..., compress=3)`.
+- `results/metrics_<version>.json`, con MAE, RMSE, R², hiperparámetros y semilla.
+- Una fila agregada en `results/experiments_log.csv`: id, fecha y hora, versión, hiperparámetros y métricas.
+
+Opciones: `--algorithm {random_forest,gradient_boosting}`, `--n-estimators`, `--max-depth`, `--min-samples-leaf`, `--learning-rate`.
+
+Experimentos:
+
+```bash
+python src/train_model.py --version v2 --n-estimators 500 --max-depth 12 --min-samples-leaf 3
+python src/train_model.py --version v3 --algorithm gradient_boosting --n-estimators 300 --max-depth 3 --learning-rate 0.05
+```
+
+## Resultados
+
+- v1: Random Forest (300 árboles, sin límite de profundidad). Test: MAE 1.5514, RMSE 2.2400, R² 0.5813.

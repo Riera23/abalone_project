@@ -1,0 +1,18 @@
+{
+  "version": "v1",
+  "metrics": {
+    "MAE": 1.5514,
+    "RMSE": 2.24,
+    "R2": 0.5813
+  },
+  "hyperparameters": {
+    "algorithm": "RandomForestRegressor",
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 1
+  },
+  "random_state": 42,
+  "test_size": 0.2,
+  "train_rows": 3338,
+  "test_rows": 835
+}
