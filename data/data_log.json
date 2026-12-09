@@ -1,0 +1,33 @@
+{
+  "version": "v1",
+  "created_at": "2026-12-09",
+  "script": "src/preprocess.py",
+  "source": "data/raw/abalone_raw.csv",
+  "source_sha256": "de37cdcdcaaa50c309d514f248f7c2302a5f1f88c168905eba23fe2fbc78449f",
+  "source_columns": [
+    "sex",
+    "length",
+    "diameter",
+    "height",
+    "whole_weight",
+    "shucked_weight",
+    "viscera_weight",
+    "shell_weight",
+    "rings"
+  ],
+  "output": "data/processed/abalone_clean.csv",
+  "transformations": [
+    "added derived feature 'age = rings + 1.5'",
+    "removed 4 rows with height <= 0 or height > 0.4",
+    "encoded sex with one-hot encoding (sex_F, sex_I, sex_M)"
+  ],
+  "parameters": {
+    "height_min_exclusive": 0,
+    "height_max": 0.4
+  },
+  "rows": {
+    "source": 4177,
+    "output": 4173
+  },
+  "output_sha256": "2b1e2ac6762578e46aa3042889dd695fc473f47cd886d821863fa64345e1a7f5"
+}
