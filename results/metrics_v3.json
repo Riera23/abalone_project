@@ -1,0 +1,19 @@
+{
+  "version": "v3",
+  "metrics": {
+    "MAE": 1.5257,
+    "RMSE": 2.2053,
+    "R2": 0.5941
+  },
+  "hyperparameters": {
+    "algorithm": "GradientBoostingRegressor",
+    "n_estimators": 300,
+    "max_depth": 3,
+    "min_samples_leaf": 1,
+    "learning_rate": 0.05
+  },
+  "random_state": 42,
+  "test_size": 0.2,
+  "train_rows": 3338,
+  "test_rows": 835
+}
