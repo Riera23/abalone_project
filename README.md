@@ -74,3 +74,4 @@ python src/train_model.py --version v3 --algorithm gradient_boosting --n-estimat
 ## Resultados
 
 - v1: Random Forest (300 árboles, sin límite de profundidad). Test: MAE 1.5514, RMSE 2.2400, R² 0.5813.
+- v2: Random Forest (500 árboles, profundidad 12, min_samples_leaf 3). Test: MAE 1.5231, RMSE 2.2086, R² 0.5929.
